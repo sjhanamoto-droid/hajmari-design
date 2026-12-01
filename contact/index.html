@@ -3,22 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- [公開前] 確認用のため検索エンジンに載せない。本番に切り替えるときにこの1行を削除する -->
-    <meta name="robots" content="noindex" />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-CKLZ74EVDM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-CKLZ74EVDM');
+    </script>
     <title>お問い合わせ｜HAJMARI</title>
     <meta name="description" content="業務の困りごと、システム・AI開発、Mielbaの導入についてのご相談はこちらから。何をつくるか決まっていない段階でもお気軽にどうぞ。" />
     <meta property="og:title" content="お問い合わせ｜HAJMARI" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ja_JP" />
     <!-- [公開前] OGP画像・URL を設定 -->
-    <!-- [公開前] GA4 タグと問い合わせ計測4イベント（inquiry / tel_click / line_click / reserve_click）を設定 -->
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <!-- [TODO] 問い合わせ計測4イベント（inquiry / tel_click / line_click / reserve_click）を設定 -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/favicon-180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#133353" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="../src/contact.tsx"></script>
+    <script type="module" src="/renewal/src/contact.tsx"></script>
   </body>
 </html>

@@ -118,7 +118,9 @@ a:hover > .dot-arw, a:hover .more .dot-arw, .more:hover .dot-arw { width: 44px; 
 .head.is-solid { background: rgba(245, 246, 248, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
 .head.is-light { color: #fff; }
 .head.is-hidden:not(.is-open) { transform: translateY(-100%); }
-.head__logo { font-family: var(--en); font-weight: 800; font-size: 24px; letter-spacing: 0.02em; }
+.head__logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--en); font-weight: 800; font-size: 24px; letter-spacing: 0.02em; }
+.head__mark { width: 32px; height: 32px; padding: 2px; border-radius: 7px; background: transparent; transition: background 0.4s; }
+.head.is-light:not(.is-open) .head__mark { background: #fff; }
 .head__nav { display: flex; gap: 4px; margin-right: auto; margin-left: clamp(16px, 3vw, 48px); padding-left: clamp(16px, 2vw, 28px); border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .head__nav a { position: relative; padding: 8px 12px; font-family: var(--en); font-weight: 600; font-size: 15px; }
 .head__nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.4s var(--ease); }
@@ -415,7 +417,8 @@ a:hover > .dot-arw, a:hover .more .dot-arw, .more:hover .dot-arw { width: 44px; 
    ========================================================= */
 .foot { position: relative; background: var(--navy-2); color: #e6ecf5; padding-top: clamp(56px, 6vw, 88px); border-top: 1px solid rgba(111, 224, 250, 0.25); }
 .foot__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
-.foot__logo { font-family: var(--en); font-weight: 800; font-size: clamp(32px, 4vw, 56px); line-height: 1; color: #fff; }
+.foot__logo { display: flex; align-items: center; gap: 16px; font-family: var(--en); font-weight: 800; font-size: clamp(32px, 4vw, 56px); line-height: 1; color: #fff; }
+.foot__mark { width: clamp(44px, 4.4vw, 60px); height: auto; padding: 4px; border-radius: 12px; background: #fff; }
 .foot__tag { margin-top: 16px; font-size: 14px; color: #aeb9cc; }
 .foot__nav { display: flex; flex-wrap: wrap; gap: 16px 56px; font-family: var(--en); font-weight: 600; font-size: 16px; }
 .foot__nav div { display: flex; flex-direction: column; gap: 12px; }

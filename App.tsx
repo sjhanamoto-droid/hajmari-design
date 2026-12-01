@@ -40,7 +40,7 @@ const PageViewTracker = () => {
     // 各ページが document.title を更新したあとに送信する
     const timer = window.setTimeout(() => {
       window.gtag?.('event', 'page_view', {
-        page_path: location.pathname + location.search,
+        page_path: window.location.pathname + window.location.search, // basename(/legacy)込みのパス
         page_location: window.location.href,
         page_title: document.title,
       });
@@ -67,7 +67,7 @@ const App: React.FC = () => {
     <>
       {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
       
-      <BrowserRouter>
+      <BrowserRouter basename="/legacy">
         <ScrollToTop />
         <PageViewTracker />
         <div className={`flex flex-col min-h-screen font-sans antialiased text-brand-dark transition-opacity duration-1000 ${loading ? 'opacity-0' : 'opacity-100'}`}>

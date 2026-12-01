@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10 border-b border-gray-700 pb-10 mb-10">
           <div>
-            <h2 className="text-3xl font-serif font-bold tracking-widest mb-2">HAJMARI</h2>
+            <h2 className="text-3xl font-serif font-bold tracking-widest mb-2 flex items-center gap-3"><img src="/brand/HAJMARI-symbol-160.png" alt="" width="44" height="44" className="w-11 h-11 p-1 rounded-lg bg-white" />HAJMARI</h2>
             <p className="text-gray-400 text-sm">はじめる会社の、パートナーになる。</p>
           </div>
           <div className="flex gap-6">

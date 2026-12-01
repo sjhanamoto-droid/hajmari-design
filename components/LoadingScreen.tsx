@@ -15,6 +15,7 @@ const LoadingScreen: React.FC<{ onComplete: () => void }> = ({ onComplete }) => 
         transition={{ duration: 1, ease: "easeOut" }}
         className="text-center"
       >
+        <img src="/brand/HAJMARI-symbol-160.png" alt="" width="64" height="64" className="w-16 h-16 mx-auto mb-5" />
         <h1 className="text-3xl md:text-4xl font-serif font-bold tracking-[0.2em] text-brand-dark">
           HAJMARI
         </h1>

@@ -1,19 +1,24 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/renewal", "destination": "/", "permanent": false },
+    { "source": "/renewal/", "destination": "/", "permanent": false },
+    { "source": "/renewal/contact", "destination": "/contact/", "permanent": false },
+    { "source": "/renewal/contact/", "destination": "/contact/", "permanent": false },
+    { "source": "/service", "destination": "/legacy/service", "permanent": false },
+    { "source": "/design", "destination": "/legacy/design", "permanent": false },
+    { "source": "/photo", "destination": "/legacy/photo", "permanent": false },
+    { "source": "/portfolio", "destination": "/legacy/portfolio", "permanent": false },
+    { "source": "/profile", "destination": "/legacy/profile", "permanent": false },
+    { "source": "/plan/profile-photo", "destination": "/legacy/plan/profile-photo", "permanent": false },
+    { "source": "/thanks", "destination": "/legacy/thanks", "permanent": false }
+  ],
   "rewrites": [
-    {
-      "source": "/renewal/contact",
-      "destination": "/renewal/contact/index.html"
-    },
-    {
-      "source": "/renewal",
-      "destination": "/renewal/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/legacy", "destination": "/legacy/index.html" },
+    { "source": "/legacy/(.*)", "destination": "/legacy/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -27,4 +32,3 @@
     }
   ]
 }
-

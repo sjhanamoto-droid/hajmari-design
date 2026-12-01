@@ -12,11 +12,12 @@ export default defineConfig(({ mode }) => {
       plugins: [react()],
       build: {
         rollupOptions: {
-          // 既存サイト（/）と、リニューアル版（/renewal/）を別々のページとして出力する
+          // リニューアル版（/ と /contact/）と、旧サイト（/legacy/）を別々のページとして出力する
+          // リニューアル版のソースは renewal/src/、旧サイトのソースはルート直下（App.tsx など）
           input: {
             main: path.resolve(__dirname, 'index.html'),
-            renewal: path.resolve(__dirname, 'renewal/index.html'),
-            renewalContact: path.resolve(__dirname, 'renewal/contact/index.html'),
+            contact: path.resolve(__dirname, 'contact/index.html'),
+            legacy: path.resolve(__dirname, 'legacy/index.html'),
           },
         },
       },

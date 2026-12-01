@@ -1,0 +1,11 @@
+{
+  "name": "HAJMARI",
+  "short_name": "HAJMARI",
+  "icons": [
+    { "src": "/brand/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#133353",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}

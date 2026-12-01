@@ -3,7 +3,7 @@ import { createHeroScene, type HeroScene } from './HeroScene';
 import { initMotion } from './motion';
 
 const IMG = '/renewal/images';
-const CONTACT_URL = '/renewal/contact/'; // リニューアル版のお問い合わせページ
+const CONTACT_URL = '/contact/'; // お問い合わせページ
 
 const NAV = [
   { href: '#issue', label: 'Issue' },
@@ -184,7 +184,7 @@ export default function App() {
 
       {/* ===== HEADER ===== */}
       <header className={`head ${menuOpen ? 'is-open' : ''}`}>
-        <a className="head__logo" href="#top" onClick={() => setMenuOpen(false)}>HAJMARI</a>
+        <a className="head__logo" href="#top" onClick={() => setMenuOpen(false)}><img className="head__mark" src="/brand/HAJMARI-symbol-160.png" alt="" width="32" height="32" /><span>HAJMARI</span></a>
         <nav className="head__nav" aria-label="メインメニュー">
           {NAV.map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
@@ -244,7 +244,7 @@ export default function App() {
                 <span style={{ '--o': 'var(--l3, 1)' } as CSSProperties}>仕組みをつくる</span>
               </h2>
               <p className="stmt__text">
-                HAJMARIは、業務の整理から、オーダーメイドのシステム・AI開発、導入後の支援まで行う開発パートナーです。業種は問いません。
+                HAJMARIは、業務の整理から、オーダーメイドのシステム・AI開発、導入後の支援まで行う開発パートナーです。
               </p>
             </div>
 
@@ -567,7 +567,7 @@ export default function App() {
         <div className="wrap">
           <div className="foot__top">
             <div>
-              <p className="foot__logo">HAJMARI</p>
+              <p className="foot__logo"><img className="foot__mark" src="/brand/HAJMARI-symbol-160.png" alt="" width="56" height="56" /><span>HAJMARI</span></p>
               <p className="foot__tag">その会社の仕事に合う、システムとAIを。</p>
             </div>
             <nav className="foot__nav" aria-label="フッターメニュー">
