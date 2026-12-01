@@ -201,8 +201,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
     }
   };
 
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false, glow: 0 };
-
   const draw = (time: number) => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -213,12 +211,9 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    const px = pointer.x * W * 0.5;
-    const py = pointer.y * H * 0.5;
-
-    // 奥の層（点のグリッド・奥の配線・部品）：カーソルと逆へ少しだけずれる
+    // 奥の層（点のグリッド・奥の配線・部品）
     ctx.save();
-    ctx.translate(W / 2 - pointer.x * 8, H / 2 - pointer.y * 6);
+    ctx.translate(W / 2, H / 2);
     ctx.fillStyle = C.dot;
     const step = 34;
     for (let x = -Math.ceil(W / 2 / step) * step; x <= W / 2 + step; x += step) {
@@ -254,21 +249,8 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
 
     // 手前の層（チップから伸びる配線）
     ctx.save();
-    ctx.translate(W / 2 - pointer.x * 18, H / 2 - pointer.y * 13);
+    ctx.translate(W / 2, H / 2);
     drawTraces(near, time, C.near, 2, C.bgOut);
-
-    // カーソルの近くだけ、配線が明るく光る
-    if (pointer.glow > 0.01) {
-      const g = ctx.createRadialGradient(px, py, 0, px, py, 240);
-      g.addColorStop(0, `rgba(160, 240, 255, ${0.95 * pointer.glow})`);
-      g.addColorStop(1, 'rgba(160, 240, 255, 0)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      for (const t of near) if (time - t.delay > 1.2) path(t);
-      for (const t of far) if (time - t.delay > 1.2) path(t);
-      ctx.stroke();
-    }
 
     // 配線を走る信号
     ctx.lineWidth = 2.6;
@@ -339,15 +321,7 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
     ctx.restore();
   };
 
-  /* ---------- 入力・リサイズ・ループ ---------- */
-  const onPointer = (e: PointerEvent) => {
-    const r = canvas.getBoundingClientRect();
-    pointer.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-    pointer.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-    pointer.active = e.clientY >= r.top && e.clientY <= r.bottom;
-  };
-  window.addEventListener('pointermove', onPointer, { passive: true });
-
+  /* ---------- リサイズ・ループ ---------- */
   let paused = false;
   let raf = 0;
   let time = opts.reduced ? 20 : 0; // 動きを減らす設定では、描き終わった状態から始める
@@ -370,9 +344,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     time += dt;
-    pointer.x += (pointer.tx - pointer.x) * 0.07;
-    pointer.y += (pointer.ty - pointer.y) * 0.07;
-    pointer.glow += ((pointer.active ? 1 : 0) - pointer.glow) * 0.06;
     draw(time);
   };
   const start = () => {
@@ -398,7 +369,6 @@ export function createHeroScene(canvas: HTMLCanvasElement, opts: { reduced: bool
     dispose() {
       stop();
       ro.disconnect();
-      window.removeEventListener('pointermove', onPointer);
     },
   };
 }

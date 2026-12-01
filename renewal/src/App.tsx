@@ -32,16 +32,41 @@ const MIELBA_POINTS = [
   { title: '導入支援', text: '現場に定着するまで、導入を支援します。' },
 ];
 
-type WorkCat = 'construction' | 'community';
+type WorkCat = 'construction' | 'aircon';
 const WORK_FILTERS: { key: 'all' | WorkCat; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'construction', label: '建設業' },
-  { key: 'community', label: 'コミュニティ事業' },
+  { key: 'aircon', label: 'エアコンクリーニング' },
 ];
-const WORKS: { cat: WorkCat; tag: string; title: string }[] = [
-  { cat: 'construction', tag: '建設業 ／ オーダーメイド開発', title: '[建設会社A] [課題 → 開発内容 → 業務の変化]' },
-  { cat: 'construction', tag: '建設業 ／ オーダーメイド開発', title: '[建設会社B] [課題 → 開発内容 → 業務の変化]' },
-  { cat: 'community', tag: 'コミュニティ事業 ／ オーダーメイド開発', title: '[事業名] [課題 → 開発内容 → 業務の変化]' },
+type Work = { cat: WorkCat; tag: string; client: string; title: string; issue: string; build: string; change: string[] };
+const WORKS: Work[] = [
+  {
+    cat: 'construction',
+    tag: '電気工事 ／ オーダーメイド開発',
+    client: '株式会社シゲ電気',
+    title: '頭の中にあった仕事の流れを、会社の仕組みに。',
+    issue: '事業・組織の拡大を目指す一方、会社全体および各事業の業務フローが代表・担当者の頭の中にのみ存在し、組織として機能する体制が未整備。',
+    build: '現場調査から請求業務までの一連の工程をシステムに集約し、全社員が随時、各現場の状況を把握できる仕組みを構築。電気工事特有の工程に合わせ、進捗ステータスに沿って業務が進行する設計とした。日報機能では、ミスや好事例の要因分析を可能にし、再発防止と人材育成を両立。',
+    change: ['現場内容の確認電話がほぼ解消', '従業員ごとの稼働状況を可視化し、財務面も改善', '参照先の一元化により、コミュニケーションコストを大幅に削減'],
+  },
+  {
+    cat: 'construction',
+    tag: '建設業・多事業 ／ オーダーメイド開発',
+    client: '株式会社シンカワ',
+    title: '事業ごとに違う動きを、ひとつのカレンダーで。',
+    issue: '多岐にわたる事業がそれぞれ独自の運用で動いており、アナログ管理により現場状況が不透明。協力会社・元請けからLINE・メール・電話で届く連絡を別ソフトへ手入力で転記しており、情報の抜け漏れが発生。',
+    build: '事業項目ごとに、誰が・いつ・どこで・何を行ったかを一覧できるカレンダー機能を中心に開発。外部からの連絡を転記なしで処理できる業務フローを構築。',
+    change: ['作業報告の形式を統一し、事務所への持参や事務側の確認工数を大幅に削減', '職人は現場作業に、事務は本来業務に専念できる体制を実現', '現場ごとの収支を完工前に把握可能となり、完工後の赤字発覚を解消'],
+  },
+  {
+    cat: 'aircon',
+    tag: 'エアコンクリーニング ／ オーダーメイド開発',
+    client: 'エアコンクリーニング業者様',
+    title: '数百の外注先とのやりとりを、一か所に。',
+    issue: '数十〜数百に及ぶ協力会社・外注先の配置状況を把握できず、個別連絡・グループLINE・電話対応に多くの時間を消費。',
+    build: '現場と担当者を一元管理するシステムを開発。作業完了直後に簡単に報告できることを最優先とした設計により、導入時の移行負担を最小化。',
+    change: ['LINE・LINE WORKS・メール・電話に分散していた連絡窓口を一本化', '連絡対応に要していた事務工数を大幅に削減', '早期に定着し、元請け・施工者・顧客の三者にとって利便性の高い仕組みを実現'],
+  },
 ];
 
 const PROCESS = [
@@ -94,6 +119,115 @@ const Heading = ({ lines, className = '' }: { lines: string[]; className?: strin
     </h2>
   );
 };
+
+/* サービス01のイラスト：紙・Excel・LINEに散らばった情報が、配線を通って1つのシステムにまとまる */
+const FLOW_SRC = [
+  { y: 52, label: '紙', icon: 'paper' },
+  { y: 150, label: 'Excel', icon: 'sheet' },
+  { y: 248, label: 'LINE', icon: 'chat' },
+] as const;
+const FLOW_TRACES = [
+  'M176 82 H250 L300 132 V160 H360',
+  'M176 180 H360',
+  'M176 278 H250 L300 228 V200 H360',
+];
+const FLOW_ROWS = [130, 176, 222];
+
+const FlowIcon = ({ kind }: { kind: 'paper' | 'sheet' | 'chat' }) => {
+  if (kind === 'paper')
+    return (
+      <g className="flow__icon">
+        <path d="M0 0 H14 L20 6 V26 H0 Z" />
+        <path className="flow__icon-fold" d="M14 0 V6 H20" />
+        <path className="flow__icon-line" d="M4 12 H16 M4 17 H16 M4 22 H11" />
+      </g>
+    );
+  if (kind === 'sheet')
+    return (
+      <g className="flow__icon">
+        <rect x="0" y="2" width="22" height="22" rx="3" />
+        <path className="flow__icon-line" d="M0 9.5 H22 M0 16.5 H22 M8 2 V24" />
+        <rect className="flow__icon-fill" x="8" y="9.5" width="14" height="7" />
+      </g>
+    );
+  return (
+    <g className="flow__icon">
+      <path d="M4 2 H20 A4 4 0 0 1 24 6 V16 A4 4 0 0 1 20 20 H10 L4 25 V20 A4 4 0 0 1 0 16 V6 A4 4 0 0 1 4 2 Z" />
+      <circle className="flow__icon-dot" cx="7" cy="11" r="1.6" />
+      <circle className="flow__icon-dot" cx="12" cy="11" r="1.6" />
+      <circle className="flow__icon-dot" cx="17" cy="11" r="1.6" />
+    </g>
+  );
+};
+
+const FlowVisual = () => (
+  <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="flow-dots" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.2" fill="rgba(15, 27, 51, 0.12)" />
+      </pattern>
+      <filter id="flow-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="b" />
+        <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+      </filter>
+      <filter id="flow-shadow" x="-20%" y="-20%" width="140%" height="160%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#0f1b33" floodOpacity="0.28" />
+      </filter>
+    </defs>
+    <rect width="640" height="360" fill="url(#flow-dots)" />
+
+    {/* 配線：下地 → 線が引かれる → 信号が流れ続ける */}
+    {FLOW_TRACES.map((d, i) => (
+      <g key={d} style={{ '--i': i } as CSSProperties}>
+        <path className="flow__base" d={d} />
+        <path className="flow__trace" pathLength="1" d={d} />
+        <path className="flow__signal" pathLength="1" d={d} filter="url(#flow-glow)" />
+      </g>
+    ))}
+
+    {/* 入口（紙・Excel・LINE） */}
+    {FLOW_SRC.map((c, i) => (
+      <g className="flow__card" key={c.label} style={{ '--i': i } as CSSProperties}>
+        <g className="flow__float">
+          <rect x="44" y={c.y} width="132" height="60" rx="14" />
+          <g transform={`translate(64 ${c.y + 17})`}><FlowIcon kind={c.icon} /></g>
+          <text x="98" y={c.y + 31}>{c.label}</text>
+          <circle className="flow__port" cx="176" cy={c.y + 30} r="4" />
+        </g>
+      </g>
+    ))}
+
+    {/* まとまる先のシステム画面 */}
+    <g className="flow__app">
+      <rect className="flow__frame" x="360" y="64" width="236" height="232" rx="22" filter="url(#flow-shadow)" />
+      {[160, 180, 200].map((y, i) => (
+        <g key={y} style={{ '--i': i } as CSSProperties}>
+          <circle className="flow__ring" cx="360" cy={y} r="6" />
+          <circle className="flow__in" cx="360" cy={y} r="4" />
+        </g>
+      ))}
+      <rect className="flow__bar" x="384" y="92" width="96" height="14" rx="7" />
+      <circle className="flow__bell" cx="556" cy="99" r="9" />
+      <circle className="flow__bell-ring" cx="556" cy="99" r="9" />
+      {/* 行の下地 → 選択中の行のハイライト → 行の中身、の順に重ねる */}
+      {FLOW_ROWS.map((y, i) => (
+        <rect className="flow__row flow__row-bg" key={y} x="384" y={y} width="188" height="34" rx="10" style={{ '--i': i } as CSSProperties} />
+      ))}
+      <rect className="flow__sel" x="384" y="130" width="188" height="34" rx="10" />
+      {FLOW_ROWS.map((y, i) => (
+        <g className="flow__row" key={y} style={{ '--i': i } as CSSProperties}>
+          <rect className="flow__row-ic" x="396" y={y + 10} width="14" height="14" rx="4" />
+          <rect className="flow__row-tx" x="420" y={y + 11} width={[86, 70, 98][i]} height="5" rx="2.5" />
+          <rect className="flow__row-sub" x="420" y={y + 20} width={[52, 64, 40][i]} height="4" rx="2" />
+          <circle className="flow__check" cx="552" cy={y + 17} r="8" />
+          <path className="flow__tick" pathLength="1" d={`M548 ${y + 17} l3 3 l5 -6`} />
+        </g>
+      ))}
+      <rect className="flow__track" x="384" y="270" width="188" height="6" rx="3" />
+      <rect className="flow__fill" x="384" y="270" width="188" height="6" rx="3" />
+    </g>
+  </svg>
+);
 
 const Rv = ({ children, d = 0, className = '', as: Tag = 'div' }: { children: ReactNode; d?: number; className?: string; as?: 'div' | 'li' | 'p' | 'article'; key?: string }) => (
   <Tag className={`rv ${className}`} style={{ '--d': d } as CSSProperties}>
@@ -314,27 +448,7 @@ export default function App() {
             <div className="service__grid">
               <Rv as="article" className="svc">
                 <div className="svc__visual svc__visual--flow" aria-hidden="true">
-                  <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice">
-                    <g className="flow__src">
-                      <rect x="44" y="52" width="132" height="60" rx="14" />
-                      <rect x="44" y="150" width="132" height="60" rx="14" />
-                      <rect x="44" y="248" width="132" height="60" rx="14" />
-                      <text x="110" y="89">紙</text>
-                      <text x="110" y="187">Excel</text>
-                      <text x="110" y="285">LINE</text>
-                    </g>
-                    <path className="flow__trace" pathLength="1" d="M176 82 H250 L300 132 V160 H360" />
-                    <path className="flow__trace" pathLength="1" d="M176 180 H360" />
-                    <path className="flow__trace" pathLength="1" d="M176 278 H250 L300 228 V200 H360" />
-                    <g className="flow__app">
-                      <rect x="360" y="64" width="236" height="232" rx="22" />
-                      <rect className="flow__bar" x="384" y="92" width="96" height="14" rx="7" />
-                      <rect className="flow__row" x="384" y="130" width="188" height="34" rx="10" />
-                      <rect className="flow__row" x="384" y="176" width="188" height="34" rx="10" />
-                      <rect className="flow__row flow__row--on" x="384" y="222" width="188" height="34" rx="10" />
-                      <circle cx="556" cy="99" r="9" />
-                    </g>
-                  </svg>
+                  <FlowVisual />
                 </div>
                 <p className="svc__no">01 / 業種不問</p>
                 <h3 className="svc__title">オーダーメイドの<br />システム・AI開発</h3>
@@ -421,7 +535,7 @@ export default function App() {
               </div>
               <Rv className="mielba__lead">
                 <p>日報が、現場を変える。</p>
-                <span>スタッフの日報を軸に、現場の「見える化」と「業務改善」を、現場の仕事の流れのまま実現します。</span>
+                <span>スタッフの日報を軸に、現場の「見える化」と「業務改善」を、<br />現場の仕事の流れのまま実現します。</span>
               </Rv>
             </div>
             <Rv className="mielba__visual">
@@ -460,10 +574,23 @@ export default function App() {
               </div>
               <div className="work__grid">
                 {works.map((w, i) => (
-                  <article className="work__card" key={`${filter}-${w.title}`} style={{ '--d': i } as CSSProperties}>
-                    <div className="work__thumb"><span>[画面・写真（掲載許可後）]</span></div>
-                    <p className={`chip ${w.cat === 'community' ? 'chip--blue' : ''}`}>{w.tag}</p>
+                  <article className="work__card" key={`${filter}-${w.client}`} style={{ '--d': i } as CSSProperties}>
+                    <header className="work__head">
+                      <span className="work__no">{String(WORKS.indexOf(w) + 1).padStart(2, '0')}</span>
+                      <div className="work__meta">
+                        <p className={`chip ${w.cat === 'aircon' ? 'chip--blue' : ''}`}>{w.tag}</p>
+                        <p className="work__client">{w.client}</p>
+                      </div>
+                    </header>
                     <h3>{w.title}</h3>
+                    <dl className="work__detail">
+                      <div><dt>課題</dt><dd>{w.issue}</dd></div>
+                      <div><dt>開発内容</dt><dd>{w.build}</dd></div>
+                      <div className="work__change">
+                        <dt>業務の変化</dt>
+                        <dd><ul>{w.change.map((c) => <li key={c}>{c}</li>)}</ul></dd>
+                      </div>
+                    </dl>
                   </article>
                 ))}
               </div>
@@ -476,7 +603,7 @@ export default function App() {
           <div className="wrap">
             <div className="process__head">
               <Heading lines={['Process']} className="giant--grad" />
-              <Rv as="p" className="process__lead">仕様が決まっていなくても、<br />困りごとから。</Rv>
+              <Rv as="p" className="process__lead">「なんか不便」から、<br />気軽にご相談ください！</Rv>
             </div>
             <ol className="process__list">
               {PROCESS.map((p, i) => (
