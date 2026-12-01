@@ -233,8 +233,8 @@ a:hover > .dot-arw, a:hover .more .dot-arw, .more:hover .dot-arw { width: 44px; 
 .svc__visual { width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; }
 .svc__visual--flow { background: var(--pale); }
 .svc__visual--flow svg { width: 100%; height: 100%; }
-.svc__visual--mielba { background: #eef3ee; }
-.svc__visual--mielba img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform: scale(1.02); transition: transform 0.9s var(--ease); }
+.svc__visual--mielba { background: #fff; }
+.svc__visual--mielba img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.02); transition: transform 0.9s var(--ease); }
 .svc:hover .svc__visual--mielba img { transform: scale(1.07); }
 /* サービス01のイラスト（入口カード → 配線 → システム画面）。.rv.in で再生開始 */
 .flow__card { opacity: 0; transform: translateX(-18px); transition: opacity 0.6s calc(0.1s + var(--i) * 0.12s), transform 0.8s calc(0.1s + var(--i) * 0.12s) var(--ease); }
@@ -345,9 +345,10 @@ a:hover > .dot-arw, a:hover .more .dot-arw, .more:hover .dot-arw { width: 44px; 
 .mielba__sub { margin-top: 18px; font-size: 15px; color: #bfcbe0; }
 .mielba__lead p { font-size: clamp(26px, 3vw, 44px); font-weight: 900; line-height: 1.4; }
 .mielba__lead span { display: block; margin-top: 16px; max-width: 30em; color: #bfcbe0; }
-.mielba__visual { border-radius: clamp(20px, 2.4vw, 36px); overflow: hidden; background: #fff; aspect-ratio: 21 / 10; }
-.mielba__visual img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-.mielba__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block: clamp(36px, 4vw, 56px); }
+.mielba__visual { border-radius: clamp(20px, 2.4vw, 36px); overflow: hidden; background: #fff; aspect-ratio: 2 / 1; }
+.mielba__visual img { width: 100%; height: 100%; object-fit: cover; }
+.mielba__points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-block: clamp(36px, 4vw, 56px); }
+@media (max-width: 1100px) { .mielba__points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } }
 .mielba__points li { padding-top: 20px; border-top: 1px solid #3c507a; }
 .mielba__ptitle { font-weight: 700; font-size: 18px; }
 .mielba__ptext { margin-top: 8px; font-size: 14px; color: #bfcbe0; }
@@ -613,8 +614,6 @@ a:hover > .dot-arw, a:hover .more .dot-arw, .more:hover .dot-arw { width: 44px; 
   .way__list { grid-template-columns: minmax(0, 1fr); }
   .wipe { height: 220vh; }
   .mielba__head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .mielba__visual { aspect-ratio: 4 / 3; }
-  .mielba__visual img { object-position: 50% 0; }
   .mielba__points { grid-template-columns: minmax(0, 1fr); }
   .work__body { grid-template-columns: minmax(0, 1fr); }
   .work__side { position: static; gap: 16px; }

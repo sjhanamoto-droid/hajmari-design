@@ -27,9 +27,10 @@ const WAYS = [
 ];
 
 const MIELBA_POINTS = [
-  { title: '日報で現場を見える化', text: 'スタッフの日報をリアルタイムで集計。進捗・課題・予定を一元管理します。' },
-  { title: '顧客・案件を一元管理', text: '顧客情報や案件履歴をまとめて管理。対応履歴もすぐに確認できます。' },
-  { title: '導入支援', text: '現場に定着するまで、導入を支援します。' },
+  { title: '日報で現場を見える化', text: '職人さんの日報を、その日のうちに集計。進み具合・課題・予定を一元管理します。' },
+  { title: 'お金の流れを見える化', text: '見積・発注・届いた請求書・日報が工事台帳に集まり、現場ごとの粗利が工事の途中で分かります。請求書は撮るだけで、AI が読み取ります。' },
+  { title: '顧客・案件を一元管理', text: '顧客情報と案件の履歴、見積から入金までの書類を、ひとつにまとめて管理。対応の履歴もすぐに確認できます。' },
+  { title: '導入支援', text: '会社ごとにチューニング・カスタマイズし、現場に定着するまで導入を支援します。' },
 ];
 
 type WorkCat = 'construction' | 'aircon';
@@ -456,7 +457,7 @@ export default function App() {
               </Rv>
               <Rv as="article" className="svc" d={1}>
                 <div className="svc__visual svc__visual--mielba">
-                  <img src={encodeURI('/images/サービス紹介_Mielba.webp')} alt="Mielbaの画面イメージ" width="1024" height="768" loading="lazy" />
+                  <img src="/images/mielba-promo.webp" alt="Mielbaの画面イメージ" width="2400" height="1200" loading="lazy" />
                 </div>
                 <p className="svc__no svc__no--bronze">02 / 建設業</p>
                 <h3 className="svc__title">Mielbaの<br />販売・導入支援</h3>
@@ -531,15 +532,15 @@ export default function App() {
               <div>
                 <Rv as="p" className="eyebrow eyebrow--bronze">FOR CONSTRUCTION</Rv>
                 <Heading lines={['Mielba']} className="giant--light" />
-                <Rv as="p" className="mielba__sub">ミエルバ｜建設業向けAI業務管理システム</Rv>
+                <Rv as="p" className="mielba__sub">建設業の「見える化」システム ── 現場・お金・人の動きを、ひとつに</Rv>
               </div>
               <Rv className="mielba__lead">
-                <p>日報が、現場を変える。</p>
-                <span>スタッフの日報を軸に、現場の「見える化」と「業務改善」を、<br />現場の仕事の流れのまま実現します。</span>
+                <p>現場情報を、AIでひとつに。</p>
+                <span>日報・見積・請求書がひとつにつながり、現場・お金・人の動きが、工事の途中で見える。<br />いつもの仕事の流れのまま、AI が会社全体の「見える化」を手伝います。</span>
               </Rv>
             </div>
             <Rv className="mielba__visual">
-              <img src={encodeURI('/images/サービス紹介_Mielba.webp')} alt="Mielbaのダッシュボードと日報画面" width="1024" height="768" loading="lazy" />
+              <img src="/images/mielba-promo.webp" alt="Mielba｜バラバラの現場情報を、AIでひとつに。工事台帳・見積・日報の画面イメージ" width="2400" height="1200" loading="lazy" />
             </Rv>
             <ul className="mielba__points">
               {MIELBA_POINTS.map((p, i) => (
